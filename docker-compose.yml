@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # 1. Database PostgreSQL
+  db:
+    image: postgres:16
+    container_name: setuju_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: umkm_setuju_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. MinIO Object Storage (Untuk menyimpan foto produk)
+  minio:
+    image: minio/minio:latest
+    container_name: setuju_minio
+    restart: always
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+
+  # Catatan: Backend (FastAPI), Frontend (Next.js), dan Redis TIDAK di-build di dalam Docker
+
+volumes:
+  postgres_data:
+  minio_data:

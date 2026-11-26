@@ -1,0 +1,13 @@
+# --- BACKEND (Python) ---
+backend/venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# --- ENVIRONMENT & SISTEM ---
+.env
+.env*
+.DS_Store
+Thumbs.db
